@@ -175,3 +175,25 @@
  .location-actions { margin-top:33px; gap:12px; }
  .sub-action { min-height:54px; padding:10px 16px; font-size:17px; }
 }
+
+/* 05 / OEM ODM business */
+.centered-title { text-align:center; }
+.oem-tabs { gap:48px; }
+.oem-business-content .centered-title { line-height:1.48; }
+.oem-business-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin-top:80px; }
+.oem-business-card { position:relative; height:410px; overflow:hidden; color:white; }
+.oem-business-card img { width:100%; height:100%; object-fit:cover; }
+.oem-business-caption { position:absolute; inset:auto 0 0; min-height:100px; padding:13px 36px 15px; background:rgba(7,23,32,.4); }
+.oem-business-caption h3 { font-size:34px; line-height:43px; font-weight:600; }
+.oem-business-caption p { font-size:17px; line-height:25px; word-break:keep-all; }
+.sub-cta { justify-content:space-between; width:min(342px,100%); min-height:54px; margin:86px auto 0; font-size:18px; padding:10px 24px; }
+@media(max-width:600px) {
+ .oem-tabs { justify-content:center; gap:40px; }
+ .oem-business-content .centered-title { font-size:26px; line-height:32px; }
+ .oem-business-cards { grid-template-columns:1fr; gap:16px; margin-top:52px; }
+ .oem-business-card { height:226px; }
+ .oem-business-caption { min-height:94px; padding:12px 19px 10px; }
+ .oem-business-caption h3 { font-size:23px; line-height:29px; }
+ .oem-business-caption p { font-size:14px; line-height:21px; max-width:245px; }
+ .sub-cta { margin-top:89px; }
+}
