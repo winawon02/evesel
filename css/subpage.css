@@ -52,19 +52,19 @@
  .identity-values p { font-size:18px; }
 }
 @media(max-width:600px) {
- .subpage-banner { height:248px; }
- .subpage-banner h1 { font-size:28px; line-height:36px; margin-top:61px; }
+ .subpage-banner { height:208px; }
+ .subpage-banner h1 { font-size:28px; line-height:36px; margin-top:60px; }
  .subpage-tabs { height:52px; width:100%; justify-content:flex-start; padding-inline:24px; gap:36px; }
  .subpage-tabs a { padding:9px 4px 0; font-size:15px; line-height:18px; }
  .subpage-tabs a[aria-current="page"]::after { height:2px; left:4px; right:4px; }
  .subpage-content { margin:84px auto 96px; }
- .sub-section-title { font-size:30px; line-height:1.45; }
+ .sub-section-title { font-size:clamp(30px,9.24vw,36px); line-height:56px; }
  .sub-image-banner { height:360px; margin-inline:-24px; }
  .sub-image-banner::after { background:rgba(0,0,0,.55); }
  .sub-image-copy h2 { font-size:26px; line-height:39px; }
  .sub-image-copy p { font-size:16px; line-height:25px; margin-top:43px; }
  .company-content { margin-top:25px; gap:112px; }
- .company-content .sub-section-title { font-size:26px; line-height:32px; }
+ .company-content .sub-section-title { font-size:clamp(30px,8.72vw,34px); line-height:1.25; }
  .company-greeting { display:flex; flex-direction:column; gap:0; }
  .company-greeting-photo { width:100%; height:250px; min-height:0; margin-top:32px; }
  .company-greeting-copy { font-size:17px; line-height:1.66; margin-top:28px; }
@@ -189,7 +189,7 @@
 .sub-cta { justify-content:space-between; width:min(342px,100%); min-height:54px; margin:86px auto 0; font-size:18px; padding:10px 24px; }
 @media(max-width:600px) {
  .oem-tabs { justify-content:center; gap:40px; }
- .oem-business-content .centered-title { font-size:26px; line-height:32px; }
+ .oem-business-content .centered-title { font-size:clamp(30px,8.72vw,34px); line-height:1.25; }
  .oem-business-cards { grid-template-columns:1fr; gap:16px; margin-top:52px; }
  .oem-business-card { height:226px; }
  .oem-business-caption { min-height:94px; padding:12px 19px 10px; }
