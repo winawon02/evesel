@@ -183,3 +183,17 @@ const EVESEL_CATALOG = [
  const initial=new URLSearchParams(location.search).get("category");if(filters.some(b=>b.dataset.category===initial))category=initial;
  render();
 })();
+
+(() => {
+ const detail=document.getElementById("product-detail");
+ if(!detail)return;
+ const id=new URLSearchParams(location.search).get("product")||"gold";
+ const product=EVESEL_CATALOG.find(p=>p.id===id);
+ if(id==="gold")return;
+ const name=document.getElementById("detail-name"), category=document.getElementById("detail-category"), photo=document.getElementById("detail-photo"), dl=document.getElementById("detail-specs"), missing=document.getElementById("detail-missing");
+ if(!product){name.textContent="제품을 찾을 수 없습니다.";category.textContent="PRODUCT";photo.replaceChildren();dl.hidden=true;missing.hidden=false;return;}
+ name.textContent=product.name;category.textContent=product.category;
+ const img=document.createElement("img");img.src=product.image;img.alt=product.name;photo.replaceChildren(img);
+ const row=document.createElement("div"), dt=document.createElement("dt"), dd=document.createElement("dd");dt.textContent="제품군";dd.textContent=product.category;row.append(dt,dd);dl.replaceChildren(row);missing.hidden=false;
+ document.title=product.name+" | EVESEL";
+})();
