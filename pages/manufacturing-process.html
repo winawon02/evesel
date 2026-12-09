@@ -8,6 +8,12 @@
 <script defer src="../js/main.js?v=20261209-scroll-fade"></script>
 <link rel="stylesheet" href="../css/subpage.css?v=20261209-penpot-parity">
 <script defer src="../js/subpages.js?v=20261209"></script>
+<style>
+  /* Production to quality-control section spacing, matching the revised Penpot boards. */
+  .production-content .quality-section { margin-top:clamp(208px,13.333333vw,256px); }
+  @media(max-width:1023px) { .production-content .quality-section { margin-top:208px; } }
+  @media(max-width:600px) { .production-content .quality-section { margin-top:180px; } }
+</style>
 </head>
 <body class="page-detail">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
