@@ -86,3 +86,100 @@
    const link=panel.querySelector(".completion-link");link.href="./contact-business.html";link.firstElementChild.textContent="제조·거래 문의로 돌아가기";
  }
 })();
+
+/* Approved Penpot catalogue entries; detailed specifications are available only for the gold item. */
+const EVESEL_CATALOG = [
+  {
+    "id": "gold",
+    "name": "이브셀 헤어칼라 프로페셔날(골드)",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-gold.png"
+  },
+  {
+    "id": "marsal",
+    "name": "MARSAL",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-marsal.png"
+  },
+  {
+    "id": "manicure",
+    "name": "MANICURE",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-manicure.png"
+  },
+  {
+    "id": "pearl",
+    "name": "PEARL",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-pearl.png"
+  },
+  {
+    "id": "revu",
+    "name": "REVU",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-revu.png"
+  },
+  {
+    "id": "evesel-color",
+    "name": "EVESEL HAIR COLOR",
+    "category": "헤어칼라",
+    "image": "../assets/catalog-evesel-color.png"
+  },
+  {
+    "id": "spa-wave",
+    "name": "SPA 웨이브 솔루션",
+    "category": "퍼머넌트",
+    "image": "../assets/catalog-spa-wave.png"
+  },
+  {
+    "id": "evesel-perm",
+    "name": "EVESEL 퍼머넌트",
+    "category": "퍼머넌트",
+    "image": "../assets/catalog-evesel-perm.png"
+  },
+  {
+    "id": "nature-perm",
+    "name": "더네이쳐 퍼머넌트",
+    "category": "퍼머넌트",
+    "image": "../assets/catalog-nature-perm.png"
+  },
+  {
+    "id": "lumi-mask",
+    "name": "루미아이 데미지 헤어 리페어 마스크 3X",
+    "category": "헤어케어",
+    "image": "../assets/catalog-lumi-mask.png"
+  },
+  {
+    "id": "sea-salt",
+    "name": "씨솔트 스칼프 스크럽 샴푸",
+    "category": "헤어케어",
+    "image": "../assets/catalog-sea-salt.png"
+  },
+  {
+    "id": "hair-spray",
+    "name": "헤어 스프레이",
+    "category": "스타일링",
+    "image": "../assets/catalog-hair-spray.png"
+  }
+];
+
+(() => {
+ const grid=document.getElementById("catalog-grid");
+ if(!grid)return;
+ const cards=[...grid.querySelectorAll(".catalog-item")], filters=[...document.querySelectorAll(".catalog-filters button")], search=document.getElementById("catalog-search"), empty=document.getElementById("catalog-empty"), prev=document.getElementById("catalog-prev"), next=document.getElementById("catalog-next"), pageLabel=document.getElementById("catalog-page");
+ let category="전체",page=1;
+ const pageSize=12;
+ function render(){
+   const q=search.value.trim().toLocaleLowerCase();
+   const matched=cards.filter(el=>(category==="전체"||el.dataset.category===category)&&el.dataset.name.toLocaleLowerCase().includes(q));
+   const pages=Math.max(1,Math.ceil(matched.length/pageSize));page=Math.min(page,pages);
+   const shown=new Set(matched.slice((page-1)*pageSize,page*pageSize));cards.forEach(el=>{el.hidden=!shown.has(el);});
+   empty.hidden=matched.length!==0;pageLabel.textContent=String(page);prev.disabled=page===1;next.disabled=page>=pages;
+   filters.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.category===category)));
+ }
+ filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;page=1;render();}));
+ search.addEventListener("input",()=>{page=1;render();});
+ prev.addEventListener("click",()=>{page--;render();});next.addEventListener("click",()=>{page++;render();});
+ const initial=new URLSearchParams(location.search).get("category");if(filters.some(b=>b.dataset.category===initial))category=initial;
+ render();
+})();
