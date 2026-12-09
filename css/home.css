@@ -1,0 +1,152 @@
+@charset "UTF-8";
+/* HOME only. Penpot 01 / HOME: 1920 × 7707 and 390 × 7271.
+   Shared styles and motion/video logic remain in style.css and experience.css. */
+.home-page .mobile-break { display: none; }
+.home-page .hero h1,
+.home-page .section-heading h2,
+.home-page .split-copy h2,
+.home-page .manufacturing-inner h2,
+.home-page .contact-inner h2 { font-weight: 600; letter-spacing: 0; }
+.home-page .hero h1 { font-size: clamp(48px,4.5834vw,88px); line-height: 1.25; }
+.home-page .hero p { font-size: 22px; line-height: 36px; letter-spacing: 0; }
+.home-page .hero-content { bottom: clamp(104px,13.33svh,144px); }
+.home-page .section-heading h2 { font-size: clamp(40px,4.0625vw,78px); line-height: 1.34615; }
+.home-page .brand-heading { padding-top: 174px; }
+.home-page .brand-heading p { margin-top: 50px; line-height: 32px; }
+.home-page .product-marquee { margin-top: 107px; padding-block: 102px; }
+.home-page .portfolio-heading { height: 415px; }
+.home-page .portfolio-card { min-height: 0; height: clamp(620px,46.875vw,900px); }
+.home-page .portfolio-content strong { font-size: 40px; font-weight: 600; letter-spacing: 0; }
+.home-page .portfolio-content { gap: 16px; }
+.home-page .split-copy { background: #fff; }
+.home-page .oem-section .split-copy { padding-inline: clamp(40px,4.5834vw,88px); }
+.home-page .oem-section .split-copy h2 { font-size: clamp(34px,3.2292vw,62px); line-height: 1.30645; }
+.home-page .section-description { font-size: 22px; line-height: 40px; color: #59656a; letter-spacing: 0; }
+.home-page .oem-options { max-width: 730px; margin: 70px 0 58px; }
+.home-page .oem-option { grid-template-columns: clamp(80px,7.03125vw,135px) minmax(0,1fr); }
+.home-page .oem-label { font-size: 18px; color: #5f707b; }
+.home-page .oem-option h3 { font-size: 40px; font-weight: 600; letter-spacing: 0; }
+.home-page .oem-option p { font-size: 20px; line-height: 1.5; color: #5b6970; }
+.home-page .outline-button { font-size: 19px; }
+.home-page .manufacturing-section { min-height: 1012px; background: #151a20; }
+.home-page .manufacturing-bg { opacity: 1; inset: 0; }
+.home-page .manufacturing-section::after { background: rgba(21,26,32,.82); }
+.home-page .manufacturing-inner { padding-top: 94px; padding-bottom: 192px; }
+.home-page .manufacturing-inner h2 { font-size: clamp(40px,3.5417vw,68px); line-height: 1.32353; }
+.home-page .manufacturing-cards { margin-top: 86px; gap: 18px; }
+.home-page .manufacturing-card h3 { font-size: 40px; font-weight: 600; letter-spacing: 0; }
+.home-page .manufacturing-card p { font-size: 20px; }
+.home-page .research-section .split-copy h2 { font-size: clamp(34px,2.7084vw,52px); line-height: 1.25; }
+.home-page .research-section .outline-button { margin-top: 75px; }
+.home-page .contact-inner h2 { font-size: clamp(26px,2.0834vw,40px); line-height: 1.2; }
+.home-page .contact-inner p { font-size: 18px; margin-top: 12px; color: #cdd7d6; }
+.home-page .contact-button { width: 342px; }
+.home-page .site-footer { border-top: 1px solid #e5e8e9; }
+.home-page .footer-main { min-height: 319px; padding-top: 29px; padding-bottom: 36px; }
+.home-page .footer-logo { margin-bottom: 18px; }
+.home-page .footer-company h2 { margin: 0 0 12px; line-height: 24px; }
+.home-page .footer-company address { line-height: 30px; }
+.home-page .footer-nav { width: 505px; min-width: 0; max-width: 45%; padding-top: 35px; }
+.home-page .footer-nav>div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 21px 25px; margin-top: 34px; line-height: 20px; }
+.home-page .footer-bottom { min-height: 74px; align-items: flex-start; padding-top: 20px; font-size: 14px; }
+.home-page .footer-bottom small { font-size: 14px; }
+.home-page .footer-bottom>span { width: 505px; max-width: 45%; }
+
+@media (min-width:1024px) {
+  /* Match the full-height Penpot photo panels, not an independently clipped sticky image.
+     Existing scroll reveals/parallax remain active. */
+  .home-page .oem-section { min-height: max(1000px,67.5vw); }
+  .home-page .research-section { min-height: max(900px,63.02084vw); }
+  .home-page .split-section>.split-photo { position: relative; top: auto; height: auto; max-height: none; align-self: stretch; }
+  .home-page .research-section .split-copy { padding-left: max(60px,calc((100vw - 1540px)/2)); padding-right: clamp(24px,4.6875vw,90px); }
+  .home-page .oem-section .split-copy { justify-content: flex-start; padding-top: clamp(110px,11.4584vw,220px); padding-bottom: 100px; }
+  .home-page .oem-section .section-description { margin-top: 45px; }
+  .home-page .oem-option { min-height: 217px; padding: 24px 0 40px; }
+  .home-page .oem-options { margin-top: 46px; margin-bottom: 58px; }
+  .home-page .research-section .split-copy { justify-content: flex-start; padding-top: clamp(150px,17.9167vw,344px); }
+  .home-page .research-section .section-description { margin-top: 52px; }
+  .home-page .research-section .outline-button { margin-top: 78px; }
+  .home-page .manufacturing-inner { padding-bottom: 192px; }
+}
+@media (min-width:601px) and (max-width:1023px) {
+  .home-page .brand-heading { padding-top: 108px; }
+  .home-page .section-heading h2 { font-size: clamp(35px,5.5vw,60px); }
+  .home-page .product-marquee { padding-block: 36px; margin-top: 88px; }
+  .home-page .portfolio-heading { height: 340px; }
+  .home-page .portfolio-card { height: auto; aspect-ratio: 3/4; }
+  .home-page .split-copy h2,.home-page .research-section .split-copy h2 { font-size: clamp(28px,4vw,50px); }
+  .home-page .section-description { font-size: 17px; line-height: 1.7; }
+  .home-page .oem-option { grid-template-columns: 1fr; }
+  .home-page .oem-option h3 { font-size: 30px; }
+  .home-page .oem-option p { font-size: 17px; }
+  .home-page .manufacturing-section { min-height: 760px; }
+  .home-page .manufacturing-inner { padding: 70px 0 80px; }
+  .home-page .manufacturing-cards { margin-top: 50px; }
+  .home-page .manufacturing-card h3 { font-size: 30px; }
+  .home-page .manufacturing-card p { font-size: 16px; }
+  .home-page .contact-button { width: min(300px,40%); }
+}
+@media (max-width:600px) {
+  .home-page .mobile-break { display: inline; }
+  .home-page .hero-content { bottom: clamp(105px,16.47svh,139px); }
+  .home-page .hero h1 { font-size: clamp(30px,9.23vw,36px); line-height: 1.30556; max-width: none; }
+  .home-page .hero p { font-size: 16px; line-height: 1.25; margin-top: 19px; max-width: none; }
+  .home-page .hero-video { object-position: center; }
+  .home-page .scroll-cue { bottom: 39px; }
+  .home-page .scroll-line { height: 32px; }
+  .home-page .brand-section { height: 598px; }
+  .home-page .brand-heading { padding: 78px 10px 0; }
+  .home-page .section-heading h2 { font-size: 28px; line-height: 46px; }
+  .home-page .brand-heading p { font-size: 13px; line-height: 17px; margin-top: 34px; }
+  .home-page .product-marquee { margin-top: 47px; padding-block: 36px 37px; }
+  .home-page .portfolio-heading { height: 218px; }
+  .home-page .portfolio-section { padding-bottom: 41px; }
+  .home-page .portfolio-card { height: auto; aspect-ratio: 3/4; }
+  .home-page .portfolio-content { gap: 12px; }
+  .home-page .portfolio-content small { font-size: 14px; }
+  .home-page .portfolio-content strong { font-size: 26px; }
+  .home-page .split-copy h2,.home-page .oem-section .split-copy h2,
+  .home-page .research-section .split-copy h2 { font-size: 26px; line-height: 1.5; }
+  .home-page .oem-section .split-photo,.home-page .research-section .split-photo { height: 310px; }
+  .home-page .oem-section .split-copy { min-height: 771px; padding: 32px 24px 100px; justify-content: flex-start; }
+  .home-page .oem-section .split-copy h2 { line-height: 44px; }
+  .home-page .section-description { font-size: 16px; line-height: 28px; margin-top: 36px; }
+  .home-page .oem-options { margin: 20px 0 20px; }
+  .home-page .oem-option { gap: 5px; padding: 14px 0 24px; min-height: 149px; }
+  .home-page .oem-option:last-child { border-bottom: 0; }
+  .home-page .oem-label { font-size: 14px; line-height: 17px; padding-top: 0; }
+  .home-page .oem-option h3 { font-size: 26px; line-height: 32px; }
+  .home-page .oem-option p { font-size: 16px; margin-top: 8px; max-width: 235px; line-height: 26px; }
+  .home-page .outline-button { height: 60px; max-width: 292px; padding-inline: 24px; font-size: 18px; }
+  .home-page .manufacturing-section { min-height: 910px; }
+  .home-page .manufacturing-section::after { background: rgba(10,24,34,.84); }
+  .home-page .manufacturing-inner { padding: 46px 0 64px; }
+  .home-page .manufacturing-inner h2 { font-size: 26px; line-height: 42px; }
+  .home-page .manufacturing-cards { margin-top: 52px; gap: 20px; }
+  .home-page .manufacturing-card { height: 208px; }
+  .home-page .manufacturing-card h3 { font-size: 26px; }
+  .home-page .manufacturing-card p { font-size: 16px; }
+  .home-page .manufacturing-card>div { gap: 14px; }
+  .home-page .research-section .split-copy { min-height: 393px; padding: 32px 24px 52px; justify-content: flex-start; }
+  .home-page .research-section .split-copy h2 { line-height: 38px; }
+  .home-page .research-section .section-description { margin-top: 43px; }
+  .home-page .research-section .outline-button { margin-top: 36px; }
+  .home-page .contact-inner { min-height: 226px; gap: 20px; padding: 24px 0 31px; justify-content: flex-start; }
+  .home-page .contact-inner h2 { font-size: 26px; line-height: 31px; max-width: 315px; }
+  .home-page .contact-inner p { font-size: 14px; margin-top: 12px; }
+  .home-page .contact-button { width: 100%; font-size: 18px; padding-inline: 24px; }
+  .home-page .footer-main { min-height: 474px; padding: 17px 0 48px; }
+  .home-page .footer-logo { margin-bottom: 18px; }
+  .home-page .footer-company h2 { font-size: 19px; line-height: 23px; margin-bottom: 12px; }
+  .home-page .footer-company address { font-size: 13px; line-height: 27px; }
+  .home-page .footer-email-label { display: none; }
+  .home-page .footer-nav { width: 100%; max-width: none; margin-top: 23px; padding-top: 17px; }
+  .home-page .footer-nav>div { margin-top: 18px; gap: 19px 6px; line-height: 20px; }
+  .home-page .footer-bottom { min-height: 95px; padding-top: 23px; }
+  .home-page .footer-bottom small { font-size: 12px; }
+}
+@media (max-width:359px) {
+  .home-page .brand-heading p { white-space: normal; }
+  .home-page .split-copy h2,.home-page .oem-section .split-copy h2,
+  .home-page .research-section .split-copy h2 { font-size: 24px; }
+}

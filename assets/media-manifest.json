@@ -100,5 +100,12 @@
       6,
       9
     ]
+  },
+  "home_images": {
+    "oem": "assets/oem-laboratory-final.png",
+    "manufacturing": "assets/manufacturing-production-final.png",
+    "filling": "assets/manufacturing-filling-shampoo.webp",
+    "packaging": "assets/manufacturing-packaging-final.png",
+    "research": "assets/research.jpg"
   }
 }
