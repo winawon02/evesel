@@ -45,3 +45,5 @@
    }
  });
 })();
+
+(() => { const groups=document.querySelectorAll(".process-group"); for(const group of groups) group.querySelectorAll(".process-step").forEach((el,i)=>el.style.setProperty("--step-index",i)); if(!("IntersectionObserver" in window)){groups.forEach(g=>g.classList.add("process-visible"));return;} const observer=new IntersectionObserver(entries=>{for(const e of entries) if(e.isIntersecting){e.target.classList.add("process-visible");observer.unobserve(e.target);}}, {threshold:.15});groups.forEach(g=>observer.observe(g)); })();

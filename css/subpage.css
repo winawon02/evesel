@@ -197,3 +197,28 @@
  .oem-business-caption p { font-size:14px; line-height:21px; max-width:245px; }
  .sub-cta { margin-top:89px; }
 }
+
+/* 06 / Development and manufacturing workflow */
+.process-group { margin-top:80px; }
+.process-group+.process-group { margin-top:149px; }
+.process-group h3 { font-size:30px; font-weight:600; line-height:53px; margin-bottom:64px; }
+.process-steps { --step-gap:clamp(12px,2.66vw,51px); list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:var(--step-gap); }
+.process-step { position:relative; aspect-ratio:1; border:1px solid #bac8cf; border-radius:10px; padding:13% 9.8%; display:flex; flex-direction:column; gap:clamp(14px,3.1vw,60px); color:#1e3541; background:white; }
+.process-step:not(:last-child)::after { content:""; position:absolute; height:2px; width:var(--step-gap); top:50%; left:100%; background:#1e3541; transform-origin:left; }
+.process-number { font-size:clamp(16px,1.04vw,20px); }
+.process-step strong { font-size:clamp(15px,1.2vw,23px); line-height:1.35; font-weight:600; word-break:keep-all; }
+.process-step.final-step { background:#1e3541; color:white; border-color:#1e3541; }
+@media(prefers-reduced-motion:no-preference) { .process-group:not(.process-visible) .process-step::after { transform:scaleX(0); } .process-group.process-visible .process-step::after { transition:transform .5s ease; transition-delay:calc(var(--step-index,0) * .12s); transform:scaleX(1); } }
+@media(max-width:1023px) { .process-steps { grid-template-columns:repeat(3,minmax(0,1fr)); } .process-step:nth-child(3)::after { display:none; } }
+@media(max-width:600px) {
+ .oem-process-content .sub-section-title { line-height:56px; }
+ .process-group { margin-top:52px; }
+ .process-group+.process-group { margin-top:70px; }
+ .process-group h3 { font-size:25px; line-height:46px; margin-bottom:40px; }
+ .process-steps { --step-gap:28px; grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:21px; }
+ .process-step { padding:18px 15px; gap:36px; }
+ .process-step strong { font-size:18px; }
+ .process-number { font-size:17px; }
+ .process-step:nth-child(3)::after { display:block; }
+ .process-step:nth-child(even)::after { display:none; }
+}
