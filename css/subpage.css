@@ -291,3 +291,21 @@
 @media(max-width:1400px) { .development-categories { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:800px) { .development-categories { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .development-content .sub-section-title { line-height:56px; } .development-categories { grid-template-columns:1fr; gap:16px; margin-top:52px; } .development-categories section { min-height:0; padding:20px; } .development-categories h3 { font-size:20px; line-height:34px; padding-bottom:12px; margin-bottom:16px; } }
+
+/* 13 / Business inquiry form */
+.contact-tabs { justify-content:center; }
+.inquiry-section { width:min(780px,100%); margin:80px auto 0; }
+.inquiry-section>h3 { font-size:40px; line-height:1.875; font-weight:600; margin-bottom:35px; word-break:keep-all; }
+.inquiry-form { display:flex; flex-direction:column; gap:21px; }
+.inquiry-field { display:flex; flex-direction:column; gap:3px; }
+.inquiry-field label { font-size:16px; line-height:25px; color:#172d37; }
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea { display:block; width:100%; font:inherit; font-size:17px; height:44px; background:#fff; border:1px solid #c7d1d5; border-radius:0; padding:8px 12px; color:#172d37; }
+.inquiry-field textarea { height:144px; min-height:144px; resize:vertical; }
+.inquiry-field textarea::placeholder { color:#829198; font-size:16px; }
+.inquiry-field input:focus,.inquiry-field select:focus,.inquiry-field textarea:focus { outline:2px solid #708b97; outline-offset:1px; }
+.inquiry-consent { display:flex; align-items:center; gap:8px; font-size:14px; line-height:30px; }
+.inquiry-consent input { width:16px; height:16px; accent-color:#172d37; margin:0; }
+.inquiry-mode,.inquiry-status { font-size:13px; line-height:1.5; color:#62717a; text-align:center; }
+.inquiry-submit { width:180px; min-height:46px; margin:auto; padding:8px 16px; font-size:16px; cursor:pointer; }
+.inquiry-status:empty { display:none; }
+@media(max-width:600px) { .inquiry-content .sub-section-title { line-height:56px; } .inquiry-section { margin-top:52px; } .inquiry-section>h3 { font-size:26px; line-height:32px; max-width:230px; margin-bottom:32px; } .inquiry-form { gap:20px; } .inquiry-field label { font-size:15px; } .inquiry-field input,.inquiry-field select,.inquiry-field textarea { font-size:16px; } .inquiry-field textarea { min-height:128px; height:128px; } .inquiry-field textarea::placeholder { font-size:14px; } .inquiry-consent { font-size:13px; } .inquiry-submit { width:160px; } }

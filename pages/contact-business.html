@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="../css/style.css?v=20261111r">
 <link rel="stylesheet" href="../css/experience.css?v=20261111r">
 <script defer src="../js/main.js?v=20261111m"></script>
+<link rel="stylesheet" href="../css/subpage.css?v=20261209">
+<script defer src="../js/subpages.js?v=20261209"></script>
 </head>
 <body class="page-detail">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -43,7 +45,7 @@
           <div class="nav-submenu" id="submenu-4" role="group" aria-label="생산역량 하위 메뉴">
             <a href="./manufacturing-equipment.html" data-ko="제조설비" data-en="Equipment">제조설비</a>
             <a href="./manufacturing-process.html" data-ko="생산공정" data-en="Production Process">생산공정</a>
-            <a href="./manufacturing-quality.html" data-ko="품질관리" data-en="Quality Management">품질관리</a>
+
             <a href="./manufacturing-certificates.html" data-ko="인증서" data-en="Certificates">인증서</a>
           </div>
         </div>
@@ -102,7 +104,7 @@
         <div class="mobile-nav-submenu">
           <a href="./manufacturing-equipment.html" data-ko="제조설비" data-en="Equipment">제조설비</a>
           <a href="./manufacturing-process.html" data-ko="생산공정" data-en="Production Process">생산공정</a>
-          <a href="./manufacturing-quality.html" data-ko="품질관리" data-en="Quality Management">품질관리</a>
+
           <a href="./manufacturing-certificates.html" data-ko="인증서" data-en="Certificates">인증서</a>
         </div>
       </details>
@@ -124,12 +126,17 @@
   </div>
 
 
-<main class="page-detail-content" id="main">
-<div class="page-detail-breadcrumb">EVESEL / <span data-ko="문의하기" data-en="Contact">문의하기</span></div>
-<h1 data-ko="제조·거래 문의" data-en="Business Inquiry">제조·거래 문의</h1>
-<p class="page-lead" data-ko="제조 및 거래에 관해 문의하실 수 있습니다." data-en="Contact us for manufacturing and business inquiries.">제조 및 거래에 관해 문의하실 수 있습니다.</p>
-<a class="page-action" href="mailto:business@evesel.com?subject=EVESEL%20Business%20Inquiry" data-ko="이메일 문의하기 →" data-en="Send an inquiry →">이메일 문의하기 →</a>
-</main>
+<main id="main" class="subpage contact-business"><div class="subpage-banner"><h1 data-ko="문의하기" data-en="Contact">문의하기</h1><nav class="subpage-tabs contact-tabs" aria-label="문의하기 하위 메뉴"><a href="./contact-business.html" aria-current="page" data-ko="제조·거래 문의" data-en="Business Inquiry">제조·거래 문의</a></nav></div><div class="subpage-content inquiry-content"><h2 class="sub-section-title centered-title">제조·거래 문의</h2><section class="inquiry-section" aria-labelledby="inquiry-title"><h3 id="inquiry-title">만들고 싶은 제품을 알려주세요.</h3><form class="inquiry-form" id="inquiry-form" data-endpoint="" data-email="business@evesel.com" method="post" action="./contact-business.html">
+<div class="inquiry-field"><label for="inquiry-company">회사명/브랜드명*</label><input id="inquiry-company" name="company" type="text" autocomplete="organization" required></div>
+<div class="inquiry-field"><label for="inquiry-person">담당자명*</label><input id="inquiry-person" name="person" type="text" autocomplete="name" required></div>
+<div class="inquiry-field"><label for="inquiry-email">이메일*</label><input id="inquiry-email" name="email" type="email" autocomplete="email" required></div>
+<div class="inquiry-field"><label for="inquiry-phone">연락처</label><input id="inquiry-phone" name="phone" type="tel" autocomplete="tel" ></div>
+<div class="inquiry-field"><label for="inquiry-product">제품유형</label><select id="inquiry-product" name="product"><option value="">제품유형 선택</option><option>헤어칼라</option><option>퍼머넌트</option><option>헤어케어</option><option>스타일링</option><option>기타</option></select></div>
+<div class="inquiry-field inquiry-message"><label for="inquiry-message">문의내용*</label><textarea id="inquiry-message" name="message" placeholder="실물 타겟일 경우 제품명을 입력해주세요" required></textarea></div>
+<label class="inquiry-consent"><input name="consent" type="checkbox" value="yes" required><span>개인정보 수집 및 이용 동의</span></label>
+<p class="inquiry-mode" id="inquiry-mode">현재 문의는 이메일 앱에서 작성·발송됩니다. 문의 보내기를 누른 후 이메일을 직접 보내 주세요.</p>
+<button class="sub-action inquiry-submit" type="submit">문의 보내기</button><p id="inquiry-status" class="inquiry-status" role="status" aria-live="polite"></p>
+</form></section></div></main>
   <footer class="site-footer">
     <div class="footer-main narrow">
       <div class="footer-company">
@@ -139,7 +146,7 @@
           <p data-ko="대표자 구상모 · 사업자등록번호 133-81-38483" data-en="CEO: Goo Sang-mo · Business Registration 133-81-38483">대표자 구상모 · 사업자등록번호 133-81-38483</p>
           <p data-ko="경기도 시흥시 공단1대로80번길 27 (정왕동)" data-en="27, Gongdan 1-daero 80beon-gil, Siheung, Korea">경기도 시흥시 공단1대로80번길 27 (정왕동)</p>
           <p>TEL <a href="tel:+82314318282">031-431-8282</a> · FAX 031-433-6415</p>
-          <p><a href="mailto:business@evesel.com">business@evesel.com</a></p>
+          <p><span class="footer-email-label">E-mail&nbsp; </span><a href="mailto:business@evesel.com">business@evesel.com</a></p>
         </address>
       </div>
       <nav class="footer-nav" aria-label="푸터 메뉴">
@@ -147,6 +154,6 @@
         <div><a href="../index.html#brand" data-ko="회사소개" data-en="About">회사소개</a><a href="../index.html#portfolio" data-ko="제품소개" data-en="Products">제품소개</a><a href="../index.html#oem">OEM/ODM</a><a href="../index.html#manufacturing" data-ko="생산역량" data-en="Manufacturing">생산역량</a><a href="../index.html#research" data-ko="연구분야" data-en="R&amp;D">연구분야</a><a href="../index.html#contact" data-ko="문의하기" data-en="Contact">문의하기</a></div>
       </nav>
     </div>
-    <div class="footer-bottom narrow"><small>© 2026 EVESEL. ALL RIGHTS RESERVED.</small><span>BUILT ON EXPERIENCE. MADE FOR THE FUTURE.</span></div>
+    <div class="footer-bottom narrow"><small>© 2026 EVESEL. ALL RIGHTS RESERVED.</small><span>BUSINESS / HAIR COSMETICS MANUFACTURING</span></div>
   </footer>
 </body></html>

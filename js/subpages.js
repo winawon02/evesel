@@ -47,3 +47,31 @@
 })();
 
 (() => { const groups=document.querySelectorAll(".process-group"); for(const group of groups) group.querySelectorAll(".process-step").forEach((el,i)=>el.style.setProperty("--step-index",i)); if(!("IntersectionObserver" in window)){groups.forEach(g=>g.classList.add("process-visible"));return;} const observer=new IntersectionObserver(entries=>{for(const e of entries) if(e.isIntersecting){e.target.classList.add("process-visible");observer.unobserve(e.target);}}, {threshold:.15});groups.forEach(g=>observer.observe(g)); })();
+
+(() => {
+ const form=document.getElementById("inquiry-form");
+ if(!form)return;
+ const status=document.getElementById("inquiry-status"), note=document.getElementById("inquiry-mode"), submit=form.querySelector('button[type="submit"]');
+ const endpoint=form.dataset.endpoint.trim();
+ if(endpoint && note)note.hidden=true;
+ form.addEventListener("submit",async event=>{
+   event.preventDefault();
+   if(!form.reportValidity())return;
+   const data=Object.fromEntries(new FormData(form).entries());
+   if(!endpoint){
+     const labels={company:"회사명/브랜드명",person:"담당자명",email:"이메일",phone:"연락처",product:"제품유형",message:"문의내용"};
+     const body=Object.entries(labels).map(([key,label])=>label+": "+(data[key]||"")).join("\n");
+     window.location.href="mailto:"+form.dataset.email+"?subject="+encodeURIComponent("이브셀 제조·거래 문의")+"&body="+encodeURIComponent(body);
+     status.textContent="이메일 앱에서 내용을 확인한 후 직접 발송해 주세요. 아직 접수된 상태는 아닙니다.";
+     return;
+   }
+   submit.disabled=true;status.textContent="전송 중입니다.";
+   try {
+     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+     const result=await response.json();
+     if(!response.ok||result.success!==true)throw Error("Unconfirmed submission");
+     sessionStorage.setItem("evesel-inquiry-confirmed","1");location.assign("./contact-complete.html");
+   }catch(_){status.textContent="문의가 접수되지 않았습니다. 다시 시도하거나 business@evesel.com으로 연락해 주세요.";}
+   finally{submit.disabled=false;}
+ });
+})();
