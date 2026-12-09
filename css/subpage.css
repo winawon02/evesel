@@ -265,3 +265,17 @@
 .certificate-grid figcaption { font-size:18px; line-height:26px; margin-top:20px; min-height:58px; font-weight:500; word-break:keep-all; }
 @media(max-width:1023px) { .certificate-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:600px) { .manufacturing-tabs { justify-content:center; gap:28px; } .certificates-content .sub-section-title { line-height:56px; } .certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; margin-top:52px; } .certificate-image { height:216px; padding:20px 16px 6px; } .certificate-image img { max-height:190px; } .certificate-grid figcaption { font-size:14px; line-height:22px; margin-top:20px; min-height:52px; } }
+
+/* 11 / Research overview */
+.research-tabs { gap:70px; }
+.research-focus { display:grid; grid-template-columns:minmax(0,690fr) minmax(0,780fr); gap:70px; margin-top:80px; align-items:stretch; }
+.research-focus-copy h3 { font-size:40px; font-weight:600; line-height:1.4; margin-bottom:23px; word-break:keep-all; }
+.research-focus-copy ul { margin:0; padding:0; list-style:none; border-bottom:1px solid #dce3e5; }
+.research-focus-copy li { min-height:148px; padding:28px 0; border-top:1px solid #dce3e5; display:flex; align-items:center; gap:24px; }
+.research-focus-copy li>img { flex:0 0 60px; width:60px; height:60px; object-fit:contain; }
+.research-focus-copy h4 { font-size:28px; font-weight:600; line-height:1.35; margin:0; }
+.research-focus-copy li p { color:#4b5d66; font-size:21px; line-height:1.35; margin-top:5px; }
+.research-focus-photo { position:relative; overflow:hidden; min-height:541px; }
+.research-focus-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+@media(max-width:1023px) { .research-focus { grid-template-columns:1fr; gap:32px; } .research-focus-photo { order:-1; min-height:320px; } }
+@media(max-width:600px) { .research-tabs { justify-content:center; gap:44px; } .research-overview-content .sub-section-title { line-height:56px; } .research-focus { margin-top:52px; } .research-focus-photo { min-height:237px; } .research-focus-copy h3 { font-size:26px; line-height:32px; margin-bottom:24px; max-width:265px; } .research-focus-copy li { min-height:113px; padding:24px 0; gap:16px; } .research-focus-copy li>img { flex-basis:44px; width:44px; height:44px; } .research-focus-copy h4 { font-size:21px; } .research-focus-copy li p { font-size:16px; } }
