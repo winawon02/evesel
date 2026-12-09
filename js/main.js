@@ -418,3 +418,87 @@
 
   syncHeader();
 })();
+
+/* Shared reversible scroll reveal for home and every content subpage.
+   Observe stable, non-nested blocks; preserve all existing layout and media motion. */
+(() => {
+  "use strict";
+  const start = () => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    const root = document.documentElement;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const selector = main.classList.contains("subpage")
+      ? [
+          ".subpage-banner h1", ".subpage-tabs", ".sub-section-title",
+          ".sub-image-banner", ".company-greeting-photo", ".company-greeting-copy > p",
+          ".identity-logo", ".identity-values > article", ".era-title", ".history-event",
+          ".location-map", ".visit-info > h3", ".visit-info dl > div", ".location-actions",
+          ".oem-business-card", ".sub-cta", ".process-group > h3", ".process-step",
+          ".equipment-photo", ".equipment-list > h3", ".equipment-list li",
+          ".production-timeline > li", ".quality-statement", ".quality-cards > article",
+          ".certificate-grid > figure", ".research-focus-copy > h3", ".research-focus-copy li",
+          ".research-focus-photo", ".development-categories > section",
+          ".catalog-intro", ".catalog-controls", ".catalog-item", ".catalog-pagination",
+          ".catalog-empty", ".detail-photo", ".detail-info > p", ".detail-info > h3",
+          ".detail-specs > div", ".detail-return", ".inquiry-section > h3",
+          ".inquiry-field", ".inquiry-consent", ".inquiry-mode", ".inquiry-submit",
+          ".completion-panel"
+        ].join(",")
+      : [
+          ".motion--fade-up", ".motion--media", ".motion--stagger",
+          ".portfolio-card", ".contact-inner > div", ".contact-button",
+          ".manufacturing-inner > p", ".manufacturing-inner > a"
+        ].join(",");
+    const matches = [...main.querySelectorAll(selector)];
+    const chosen = new Set(matches);
+    // Do not multiply opacity on descendants of an already selected block.
+    const targets = matches.filter(el => {
+      for (let p = el.parentElement; p && p !== main; p = p.parentElement)
+        if (chosen.has(p)) return false;
+      return true;
+    });
+    targets.forEach(el => el.classList.add("scroll-fade-element"));
+    let frame = 0;
+    const sync = (initial = false) => {
+      if (reduce.matches) {
+        root.classList.remove("scroll-fade-ready");
+        return;
+      }
+      const vh = window.innerHeight || root.clientHeight;
+      const y = Math.max(0, window.scrollY);
+      const maxY = Math.max(0, root.scrollHeight - vh);
+      const top = y <= 4 ? 0 : Math.min(72, vh * .085);
+      const bottom = maxY - y <= 4 ? vh : vh - Math.min(100, vh * .12);
+      for (const el of targets) {
+        const r = el.getBoundingClientRect();
+        const shown = el.classList.contains("scroll-fade-visible");
+        const overlap = Math.min(r.bottom, bottom) - Math.max(r.top, top);
+        const threshold = shown ? Math.min(12, r.height * .1) : Math.min(44, r.height * .28);
+        const visible = r.height > 0 && r.width > 0 &&
+          (initial ? r.bottom > 0 && r.top < vh : overlap >= threshold);
+        el.classList.toggle("scroll-fade-visible", visible);
+      }
+      root.classList.add("scroll-fade-ready");
+    };
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        sync();
+      });
+    };
+    sync(true);
+    addEventListener("scroll", schedule, {passive:true});
+    addEventListener("resize", schedule, {passive:true});
+    addEventListener("pageshow", schedule);
+    addEventListener("load", schedule, {once:true});
+    reduce.addEventListener?.("change", () => sync(true));
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(main);
+    if ("MutationObserver" in window) new MutationObserver(schedule).observe(main, {
+      subtree:true, childList:true, attributes:true, attributeFilter:["hidden"]
+    });
+  };
+  if (document.readyState === "complete") start();
+  else document.addEventListener("DOMContentLoaded", start, {once:true});
+})();
