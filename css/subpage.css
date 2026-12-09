@@ -424,3 +424,65 @@
   .location-content .location-grid { margin-top:52px; }
   .company-location .subpage-tabs { justify-content:center; gap:clamp(14px,9.23vw,36px); padding-inline:12px; }
 }
+
+
+/* 2026-12-09: Penpot PC/mobile visual parity.
+   Keep approved shared spacing, banner sizing and reversible scroll fades. */
+.production-timeline::before { background:#bcccd2; }
+.production-number { background:#fff; border:2px solid #bcccd2; color:#172d37; }
+.production-timeline li:first-child .production-number,
+.production-timeline li:last-child .production-number { background:#1d303a; border-color:#1d303a; color:#fff; }
+.production-timeline h3 { color:#172d37; }
+.quality-statement { text-align:left; color:#172d37; }
+.quality-cards h3 { gap:0; color:#172d37; }
+.quality-cards h3 span { flex:0 0 49px; color:#97a8b0; }
+.certificate-image { position:relative; isolation:isolate; height:312px; padding:25px 27px 24px; background:#fff; border:1px solid #dfe5e8; border-radius:8px; }
+.certificate-image::before { content:""; position:absolute; inset:15px 17px 16px; background:#fafafa; border:1px solid #ebeff1; z-index:-1; }
+.certificate-image img { max-height:263px; }
+.certificate-grid figcaption { margin-top:12px; min-height:58px; color:#172d37; }
+.catalog-photo,.detail-photo { background:#f5f7f7; }
+.catalog-item { border-bottom:1px solid #dde5e8; }
+.catalog-item h3 { color:#172d37; }
+.catalog-category { color:#697b83; }
+.catalog-filters button { color:#172d37; border-color:#dde5e8; }
+.catalog-filters button[aria-pressed="true"] { color:#fff; border-color:#172d37; }
+.catalog-search,.inquiry-field input,.inquiry-field select,.inquiry-field textarea { border-color:#dde5e8; }
+.inquiry-section>h3 { text-align:center; }
+.development-categories section { border-radius:10px; background:#fff; }
+.history-year { text-align:right; padding-right:clamp(12px,2.29vw,44px); font-weight:400; }
+.era-title h2 { font-weight:400; }
+.history-event.is-active .history-year { font-weight:600; }
+.equipment-list ul,.equipment-list li,.equipment-group.equipment-reverse { border-color:#d7e0e4; }
+.equipment-list p { color:#6b7c83; }
+@media(min-width:1024px) {
+  .process-step { gap:clamp(20px,2.45vw,47px); }
+}
+@media(max-width:600px) {
+  .production-number { width:52px; height:52px; font-size:24px; }
+  .production-timeline::before { left:25px; top:26px; }
+  .production-timeline li { gap:28px; }
+  .production-timeline li>div { flex:1; min-width:0; align-self:stretch; }
+  .production-timeline li:not(:last-child)>div { border-bottom:1px solid #dce5e8; }
+  .production-timeline h3 { font-size:24px; line-height:48px; }
+  .production-timeline p { font-size:16px; line-height:37px; margin-top:6px; }
+  .quality-statement { font-size:26px; line-height:32px; }
+  .quality-cards img { aspect-ratio:342/237; }
+  .quality-cards h3 { margin-top:16px; line-height:34px; }
+  .quality-cards h3 span { flex-basis:42px; font-size:18px; }
+  .quality-cards p { margin:3px 0 0 42px; font-size:16px; line-height:28px; }
+  .certificate-image { height:226px; padding:19px 16px; }
+  .certificate-image::before { inset:11px 9px; }
+  .certificate-image img { max-height:188px; }
+  .certificate-grid { row-gap:16px; }
+  .certificate-grid figcaption { margin-top:8px; min-height:52px; }
+  .catalog-item { min-height:281px; }
+  .inquiry-section>h3 { max-width:none; }
+  .inquiry-submit { min-height:46px; }
+  .process-step { border-radius:8px; gap:29px; }
+  .process-step:not(:last-child)::after { background:#bac8cf; }
+  .history-year { padding-right:21px; font-size:20px; }
+  .equipment-list ul,.equipment-list li,.equipment-group.equipment-reverse { border-color:#d8e1e4; }
+  .equipment-list p { color:#667781; }
+}
+
+@media(max-width:600px) { .inquiry-mobile-break { display:block; } }
