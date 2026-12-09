@@ -6,6 +6,8 @@
 <link rel="stylesheet" href="../css/style.css?v=20261111r">
 <link rel="stylesheet" href="../css/experience.css?v=20261111r">
 <script defer src="../js/main.js?v=20261111m"></script>
+<link rel="stylesheet" href="../css/subpage.css?v=20261209">
+<script defer src="../js/subpages.js?v=20261209"></script>
 </head>
 <body class="page-detail">
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -43,7 +45,7 @@
           <div class="nav-submenu" id="submenu-4" role="group" aria-label="생산역량 하위 메뉴">
             <a href="./manufacturing-equipment.html" data-ko="제조설비" data-en="Equipment">제조설비</a>
             <a href="./manufacturing-process.html" data-ko="생산공정" data-en="Production Process">생산공정</a>
-            <a href="./manufacturing-quality.html" data-ko="품질관리" data-en="Quality Management">품질관리</a>
+
             <a href="./manufacturing-certificates.html" data-ko="인증서" data-en="Certificates">인증서</a>
           </div>
         </div>
@@ -102,7 +104,7 @@
         <div class="mobile-nav-submenu">
           <a href="./manufacturing-equipment.html" data-ko="제조설비" data-en="Equipment">제조설비</a>
           <a href="./manufacturing-process.html" data-ko="생산공정" data-en="Production Process">생산공정</a>
-          <a href="./manufacturing-quality.html" data-ko="품질관리" data-en="Quality Management">품질관리</a>
+
           <a href="./manufacturing-certificates.html" data-ko="인증서" data-en="Certificates">인증서</a>
         </div>
       </details>
@@ -124,13 +126,7 @@
   </div>
 
 
-<main class="page-detail-content" id="main">
-<div class="page-detail-breadcrumb">EVESEL / <span data-ko="생산역량" data-en="Manufacturing">생산역량</span></div>
-<h1 data-ko="제조설비" data-en="Equipment">제조설비</h1>
-<p class="page-lead" data-ko="헤어 제품 제조설비를 소개합니다." data-en="Hair-product manufacturing equipment.">헤어 제품 제조설비를 소개합니다.</p>
-<p class="page-notice" data-ko="이 페이지의 상세 콘텐츠는 현재 제작 중입니다. 확정된 시안과 자료를 기반으로 업데이트됩니다." data-en="Detailed content is being prepared and will follow the approved design and materials.">이 페이지의 상세 콘텐츠는 현재 제작 중입니다. 확정된 시안과 자료를 기반으로 업데이트됩니다.</p>
-<a class="page-action" href="../index.html#manufacturing" data-ko="메인페이지 관련 섹션 보기 →" data-en="View related home section →">메인페이지 관련 섹션 보기 →</a>
-</main>
+<main id="main" class="subpage manufacturing-equipment"><div class="subpage-banner"><h1 data-ko="생산역량" data-en="Manufacturing">생산역량</h1><nav class="subpage-tabs manufacturing-tabs" aria-label="생산역량 하위 메뉴"><a href="./manufacturing-equipment.html" aria-current="page" data-ko="제조설비" data-en="Equipment">제조설비</a><a href="./manufacturing-process.html" data-ko="생산공정" data-en="Production Process">생산공정</a><a href="./manufacturing-certificates.html" data-ko="인증서" data-en="Certificates">인증서</a></nav></div><div class="subpage-content equipment-content"><h2 class="sub-section-title centered-title">제조설비</h2><section class="equipment-group"><div class="equipment-photo"><img src="../assets/equipment-factory.png" alt="제조시설" loading="lazy"></div><div class="equipment-list"><h3>제조시설</h3><ul><li><img src="../assets/equipment-vacuum.svg" alt="" width="60" height="60"><div><h4>진공유화기</h4><p>2ton, 1ton, 500kg, 300kg</p></div></li><li><img src="../assets/equipment-agitator.svg" alt="" width="60" height="60"><div><h4>아지믹서</h4><p>2ton, 1ton</p></div></li><li><img src="../assets/equipment-steam.svg" alt="" width="60" height="60"><div><h4>스팀자켓 아지믹서</h4><p>1ton</p></div></li></ul></div></section><section class="equipment-group equipment-reverse"><div class="equipment-photo"><img src="../assets/manufacturing-filling-shampoo.webp" alt="충진 설비" loading="lazy"></div><div class="equipment-list"><h3>충진 설비</h3><ul><li><img src="../assets/equipment-filling.svg" alt="" width="60" height="60"><div><h4>8발 충진기</h4><p>레벨형, 실린더형</p></div></li><li><img src="../assets/equipment-single.svg" alt="" width="60" height="60"><div><h4>양발 단발 충진기</h4></div></li><li><img src="../assets/equipment-weight.svg" alt="" width="60" height="60"><div><h4>무게충진기</h4><p>5~20L 대용량 충진 대응</p></div></li></ul></div></section></div></main>
   <footer class="site-footer">
     <div class="footer-main narrow">
       <div class="footer-company">
@@ -140,7 +136,7 @@
           <p data-ko="대표자 구상모 · 사업자등록번호 133-81-38483" data-en="CEO: Goo Sang-mo · Business Registration 133-81-38483">대표자 구상모 · 사업자등록번호 133-81-38483</p>
           <p data-ko="경기도 시흥시 공단1대로80번길 27 (정왕동)" data-en="27, Gongdan 1-daero 80beon-gil, Siheung, Korea">경기도 시흥시 공단1대로80번길 27 (정왕동)</p>
           <p>TEL <a href="tel:+82314318282">031-431-8282</a> · FAX 031-433-6415</p>
-          <p><a href="mailto:business@evesel.com">business@evesel.com</a></p>
+          <p><span class="footer-email-label">E-mail&nbsp; </span><a href="mailto:business@evesel.com">business@evesel.com</a></p>
         </address>
       </div>
       <nav class="footer-nav" aria-label="푸터 메뉴">
@@ -148,6 +144,6 @@
         <div><a href="../index.html#brand" data-ko="회사소개" data-en="About">회사소개</a><a href="../index.html#portfolio" data-ko="제품소개" data-en="Products">제품소개</a><a href="../index.html#oem">OEM/ODM</a><a href="../index.html#manufacturing" data-ko="생산역량" data-en="Manufacturing">생산역량</a><a href="../index.html#research" data-ko="연구분야" data-en="R&amp;D">연구분야</a><a href="../index.html#contact" data-ko="문의하기" data-en="Contact">문의하기</a></div>
       </nav>
     </div>
-    <div class="footer-bottom narrow"><small>© 2026 EVESEL. ALL RIGHTS RESERVED.</small><span>BUILT ON EXPERIENCE. MADE FOR THE FUTURE.</span></div>
+    <div class="footer-bottom narrow"><small>© 2026 EVESEL. ALL RIGHTS RESERVED.</small><span>BUSINESS / HAIR COSMETICS MANUFACTURING</span></div>
   </footer>
 </body></html>

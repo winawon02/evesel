@@ -222,3 +222,19 @@
  .process-step:nth-child(3)::after { display:block; }
  .process-step:nth-child(even)::after { display:none; }
 }
+
+/* 07 / Manufacturing equipment — row center and image baseline */
+.equipment-group { display:grid; grid-template-columns:minmax(0,750fr) minmax(0,680fr); column-gap:clamp(32px,5.729vw,110px); align-items:stretch; margin-top:82px; }
+.equipment-group.equipment-reverse { grid-template-columns:minmax(0,680fr) minmax(0,750fr); margin-top:160px; border-top:1px solid #dce3e5; padding-top:159px; }
+.equipment-reverse .equipment-photo { grid-column:2; grid-row:1; }
+.equipment-reverse .equipment-list { grid-column:1; grid-row:1; }
+.equipment-photo { min-height:504px; position:relative; overflow:hidden; }
+.equipment-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.equipment-list h3 { font-size:37px; line-height:58px; font-weight:600; margin-bottom:40px; }
+.equipment-list ul { list-style:none; padding:0; margin:0; border-bottom:1px solid #dce3e5; }
+.equipment-list li { min-height:135px; border-top:1px solid #dce3e5; display:flex; gap:24px; align-items:center; padding:30px 0; }
+.equipment-list li>img { flex:0 0 60px; width:60px; height:60px; object-fit:contain; }
+.equipment-list h4 { margin:0; font-size:30px; line-height:1.27; font-weight:600; word-break:keep-all; }
+.equipment-list p { font-size:22px; line-height:1.27; color:#4b5d66; margin-top:7px; }
+@media(max-width:1023px) { .equipment-group,.equipment-group.equipment-reverse { grid-template-columns:1fr; gap:30px; } .equipment-reverse .equipment-photo,.equipment-reverse .equipment-list { grid-column:auto; grid-row:auto; } .equipment-photo { min-height:320px; } }
+@media(max-width:600px) { .equipment-content .sub-section-title { line-height:56px; } .equipment-group { margin-top:52px; } .equipment-photo { min-height:205px; } .equipment-list h3 { font-size:26px; line-height:32px; margin-bottom:28px; } .equipment-list li { min-height:119px; gap:16px; padding:28px 0; } .equipment-list li>img { flex-basis:44px; width:44px; height:44px; } .equipment-list h4 { font-size:20px; line-height:26px; } .equipment-list p { font-size:16px; line-height:21px; margin-top:5px; } .equipment-group.equipment-reverse { margin-top:52px; padding-top:47px; } }
