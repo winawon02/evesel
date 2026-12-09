@@ -2,7 +2,7 @@
 /* Common subpage design. Native document flow, shared 1540px grid. */
 .subpage { padding-top:var(--header-height); color:#172c36; }
 .subpage-banner { height:287px; position:relative; display:flex; flex-direction:column; align-items:center; border-bottom:1px solid #e3e3e3; color:#111; }
-.subpage-banner h1 { font-size:64px; font-weight:600; line-height:1.2; margin-top:84px; }
+.subpage-banner h1 { font-size:48px; font-weight:600; line-height:1.2; margin-top:84px; }
 .subpage-tabs { margin-top:auto; display:flex; align-items:stretch; justify-content:center; gap:100px; height:62px; max-width:100%; overflow:auto; scrollbar-width:none; }
 .subpage-tabs::-webkit-scrollbar { display:none; }
 .subpage-tabs a { flex-shrink:0; display:flex; align-items:flex-start; justify-content:center; position:relative; padding:12px 6px 0; font-size:19px; line-height:23px; color:#777; white-space:nowrap; }
@@ -44,7 +44,7 @@
 .page-detail .footer-bottom small { font-size:14px; }
 .page-detail .footer-bottom>span { width:505px; max-width:45%; }
 @media(max-width:1023px) {
- .subpage-banner h1 { font-size:48px; }
+ .subpage-banner h1 { font-size:40px; }
  .subpage-tabs { gap:40px; }
  .company-greeting-copy { font-size:18px; padding-right:0; }
  .company-greeting-photo { height:100%; min-height:350px; }
@@ -53,7 +53,7 @@
 }
 @media(max-width:600px) {
  .subpage-banner { height:248px; }
- .subpage-banner h1 { font-size:36px; line-height:44px; margin-top:61px; }
+ .subpage-banner h1 { font-size:28px; line-height:36px; margin-top:61px; }
  .subpage-tabs { height:52px; width:100%; justify-content:flex-start; padding-inline:24px; gap:36px; }
  .subpage-tabs a { padding:9px 4px 0; font-size:15px; line-height:18px; }
  .subpage-tabs a[aria-current="page"]::after { height:2px; left:4px; right:4px; }
@@ -408,4 +408,19 @@
   .catalog-grid { margin-top: 56px; row-gap: 28px; }
   .inquiry-section>h3 { margin-bottom: 40px; }
   .sub-cta { margin-top: 100px; }
+}
+
+/* Location: restore the centered Penpot page title and its original spacing.
+   Keep the visitor-information column left-aligned as in the reference. */
+.location-content { margin-block:109px 128px; }
+.location-content .sub-section-title { text-align:center; }
+.location-content .location-grid { margin-top:80px; }
+@media(max-width:1023px) {
+  .location-content { margin-block:84px 96px; }
+  .location-content .location-grid { margin-top:64px; }
+}
+@media(max-width:600px) {
+  .location-content { margin-block:84px 96px; }
+  .location-content .location-grid { margin-top:52px; }
+  .company-location .subpage-tabs { justify-content:center; gap:clamp(14px,9.23vw,36px); padding-inline:12px; }
 }
