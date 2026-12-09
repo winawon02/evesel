@@ -255,3 +255,13 @@
 .quality-cards p { margin-top:14px; font-size:20px; line-height:38px; color:#697b83; }
 @media(max-width:1023px) { .production-timeline { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:50px; } .production-timeline::before { display:none; } .production-timeline h3 { font-size:22px; } .quality-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .quality-statement { font-size:30px; } }
 @media(max-width:600px) { .production-content .sub-section-title { line-height:56px; } .production-timeline { display:block; margin-top:52px; } .production-timeline::before { display:block; left:26px; top:26px; width:2px; height:auto; bottom:65px; right:auto; } .production-timeline li { min-height:127px; flex-direction:row; align-items:flex-start; text-align:left; gap:24px; margin-bottom:43px; } .production-timeline li:last-child { min-height:91px; margin-bottom:0; } .production-number { width:54px; height:54px; font-size:20px; } .production-timeline h3 { font-size:23px; line-height:36px; } .production-timeline p { font-size:17px; line-height:28px; } .quality-section { margin-top:96px; } .quality-statement { margin-top:52px; font-size:24px; line-height:32px; text-align:left; } .quality-cards { grid-template-columns:1fr; gap:32px; margin-top:32px; } .quality-cards img { aspect-ratio:342/235; } .quality-cards h3 { font-size:23px; line-height:32px; margin-top:12px; } .quality-cards h3 span { font-size:17px; } .quality-cards p { font-size:17px; line-height:26px; margin-top:8px; } }
+
+/* 10 / Certificates */
+.manufacturing-tabs { gap:70px; }
+.certificate-grid { margin-top:80px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:20px; }
+.certificate-grid figure { margin:0; text-align:center; min-width:0; }
+.certificate-image { display:grid; place-items:center; height:304px; padding:25px 26px 16px; background:#f5f7f7; border:1px solid #e2e7e9; }
+.certificate-image img { max-height:263px; width:100%; height:100%; object-fit:contain; }
+.certificate-grid figcaption { font-size:18px; line-height:26px; margin-top:20px; min-height:58px; font-weight:500; word-break:keep-all; }
+@media(max-width:1023px) { .certificate-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:600px) { .manufacturing-tabs { justify-content:center; gap:28px; } .certificates-content .sub-section-title { line-height:56px; } .certificate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; margin-top:52px; } .certificate-image { height:216px; padding:20px 16px 6px; } .certificate-image img { max-height:190px; } .certificate-grid figcaption { font-size:14px; line-height:22px; margin-top:20px; min-height:52px; } }
