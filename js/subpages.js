@@ -27,3 +27,21 @@
     schedule();
   }
 })();
+
+(() => {
+ "use strict";
+ const btn=document.getElementById("copy-address"), addr=document.getElementById("visit-address"), status=document.getElementById("address-status");
+ if (!btn || !addr || !status) return;
+ btn.addEventListener("click",async()=>{
+   const value=addr.dataset.address;
+   try {
+     if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
+     else {
+       const field=document.createElement("textarea"); field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw Error("Clipboard unavailable");
+     }
+     status.classList.remove("sr-only"); status.textContent=document.documentElement.lang==="en"?"Address copied.":"주소가 복사되었습니다.";
+   } catch (_) {
+     status.classList.remove("sr-only"); status.textContent=document.documentElement.lang==="en"?"Copy this address: "+value:"주소를 직접 복사해 주세요: "+value;
+   }
+ });
+})();
