@@ -75,3 +75,14 @@
    finally{submit.disabled=false;}
  });
 })();
+
+(() => {
+ const panel=document.getElementById("completion-panel");
+ if(!panel)return;
+ if(sessionStorage.getItem("evesel-inquiry-confirmed")!=="1"){
+   panel.querySelector(".completion-mark").hidden=true;
+   panel.querySelector("h3").textContent="확인된 문의 접수 내역이 없습니다.";
+   panel.querySelector("p").textContent="제조·거래 문의 페이지에서 문의를 작성해 주세요.";
+   const link=panel.querySelector(".completion-link");link.href="./contact-business.html";link.firstElementChild.textContent="제조·거래 문의로 돌아가기";
+ }
+})();
