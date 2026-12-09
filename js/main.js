@@ -23,13 +23,43 @@
     header?.classList.toggle("nav-active", Boolean(next));
   }
 
+  // Ignore tiny wheel/touch jitter and clamp iOS rubber-band overscroll.
+  const headerScrollY = () => Math.max(0, Math.min(window.scrollY,
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight)));
+  let lastHeaderY = headerScrollY();
+  let headerTravel = 0;
   function syncHeader() {
-    if (header) header.classList.toggle("scrolled", window.scrollY > 40);
+    if (!header) return;
+    const y = headerScrollY();
+    const delta = y - lastHeaderY;
+    lastHeaderY = y;
+    header.classList.toggle("scrolled", y > 40);
+    if (y <= 40 || menuOpen || header.querySelector(":focus-visible")) {
+      header.classList.remove("is-scroll-hidden");
+      headerTravel = 0;
+      return;
+    }
+    if (!delta) return;
+    headerTravel = Math.sign(delta) === Math.sign(headerTravel) ? headerTravel + delta : delta;
+    if (headerTravel >= 16 && y > header.offsetHeight) {
+      setDesktopSubmenu(null);
+      header.classList.add("is-scroll-hidden");
+      headerTravel = 0;
+    } else if (headerTravel <= -8) {
+      header.classList.remove("is-scroll-hidden");
+      headerTravel = 0;
+    }
   }
+  header?.addEventListener("focusin", () => {
+    header.classList.remove("is-scroll-hidden");
+    headerTravel = 0;
+  });
 
   function setMenu(open, restoreFocus = false) {
     if (!header || !drawer || !toggle) return;
     menuOpen = open;
+    if (open) header.classList.remove("is-scroll-hidden");
+    headerTravel = 0;
     if (open) setDesktopSubmenu(null);
     header.classList.toggle("open", open);
     drawer.classList.toggle("visible", open);
@@ -149,7 +179,7 @@
   }
 
   // Section entrance effects are coordinated by experience.js using the viewport center band.
-  // Header and footer remain static; do not start an early reveal observer here.
+  // Header direction handling is independent of section reveal effects.
 
   window.addEventListener("scroll", syncHeader, { passive: true });
   window.addEventListener("resize", () => {

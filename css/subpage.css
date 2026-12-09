@@ -361,3 +361,51 @@
 .detail-missing { color:#697b83; font-size:16px; line-height:1.6; margin-top:24px; }
 @media(max-width:1023px) { .product-detail-grid { grid-template-columns:1fr; gap:45px; } .detail-photo { min-height:480px; } }
 @media(max-width:600px) { .detail-content .sub-section-title { line-height:56px; } .product-detail-grid { margin-top:52px; } .detail-photo { min-height:320px; gap:8px; } .detail-photo img { height:159px; } .detail-photo img:only-child { height:240px; } .detail-category { font-size:13px; } .detail-info h3 { font-size:28px; line-height:1.4; margin:13px 0 19px; } .detail-specs>div { grid-template-columns:90px minmax(0,1fr); gap:9px; min-height:66px; font-size:14px; padding:17px 0; } .detail-return { width:100%; margin-top:20px; min-height:54px; font-size:17px; } }
+
+/* Shared vertical rhythm — preserve the original typography and component grids. */
+.subpage {
+  --page-space: clamp(124px, 9vw, 172px);
+  --section-space: clamp(144px, 10vw, 192px);
+  --group-space: clamp(88px, 6vw, 112px);
+  --banner-space: clamp(80px, 6vw, 112px);
+}
+.subpage-content { margin-block: var(--page-space); }
+.company-content, .history-content { margin-top: var(--banner-space); }
+.company-content { gap: var(--section-space); }
+.company-greeting { row-gap: 44px; }
+.company-greeting-copy p+p { margin-top: 28px; }
+.identity-logo, .identity-values { margin-top: 64px; }
+.identity-values article { padding-bottom: 32px; }
+.identity-values article:nth-child(n+3) { padding-top: 32px; padding-bottom: 36px; }
+.history-timeline { margin-top: var(--section-space); gap: var(--section-space); }
+.location-grid, .oem-business-cards, .process-group, .equipment-group,
+.production-timeline, .quality-statement, .certificate-grid, .research-focus,
+.development-categories, .completion-panel, .catalog-intro, .product-detail-grid,
+.inquiry-section { margin-top: var(--group-space); }
+.process-group+.process-group, .quality-section { margin-top: var(--section-space); }
+.equipment-group.equipment-reverse { margin-top: var(--section-space); padding-top: var(--section-space); }
+.quality-cards { margin-top: 48px; row-gap: 48px; }
+.sub-cta, .catalog-controls { margin-top: var(--group-space); }
+.catalog-grid { margin-top: 72px; row-gap: 36px; }
+.inquiry-section>h3 { margin-bottom: 44px; }
+@media (max-width: 1023px) {
+  .subpage { --page-space: 116px; --section-space: 144px; --group-space: 88px; --banner-space: 80px; }
+}
+@media (max-width: 600px) {
+  .subpage { --page-space: 108px; --section-space: 132px; --group-space: 68px; --banner-space: 48px; }
+  .company-greeting { gap: 0; }
+  .company-greeting-photo { margin-top: 40px; }
+  .company-greeting-copy { margin-top: 36px; }
+  .company-greeting-copy p+p { margin-top: 24px; }
+  .identity-logo, .identity-values { margin-top: 44px; }
+  .identity-values article, .identity-values article:nth-child(n+3) { padding-bottom: 24px; }
+  .identity-values article+article, .identity-values article:nth-child(n+3) { padding-top: 24px; }
+  .identity-values article:last-child { padding-bottom: 0; }
+  .equipment-group.equipment-reverse { margin-top: 92px; padding-top: 72px; }
+  .process-group+.process-group { margin-top: 96px; }
+  .quality-cards { margin-top: 44px; row-gap: 44px; }
+  .catalog-controls { margin-top: 44px; }
+  .catalog-grid { margin-top: 56px; row-gap: 28px; }
+  .inquiry-section>h3 { margin-bottom: 40px; }
+  .sub-cta { margin-top: 100px; }
+}

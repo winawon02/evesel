@@ -1663,3 +1663,15 @@ body.page-detail {
 @media (prefers-reduced-motion: reduce) {
   .portfolio-card > .portfolio-video { transition: none; }
 }
+
+/* Direction-aware header: keep fixed layout and reveal on keyboard focus. */
+.site-header {
+  transition: transform .28s cubic-bezier(.22,.61,.36,1), background .3s, color .3s, box-shadow .3s;
+}
+.site-header.is-scroll-hidden:not(.open) {
+  transform: translateY(calc(-100% - 2px));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
+}

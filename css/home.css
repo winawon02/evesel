@@ -150,3 +150,27 @@
   .home-page .split-copy h2,.home-page .oem-section .split-copy h2,
   .home-page .research-section .split-copy h2 { font-size: 24px; }
 }
+
+/* More breathing room within existing full-width home sections. */
+.home-page .portfolio-heading { height: auto; min-height: 415px; padding-block: 104px; }
+.home-page .manufacturing-inner { padding-top: 128px; }
+.home-page .contact-inner { padding-block: 56px; }
+@media (min-width: 1024px) {
+  .home-page .oem-section .split-copy { padding-bottom: 144px; }
+  .home-page .research-section .split-copy { padding-bottom: 144px; }
+  .home-page .oem-options { margin-top: 64px; margin-bottom: 72px; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .home-page .portfolio-heading { min-height: 360px; padding-block: 84px; }
+  .home-page .manufacturing-inner { padding-top: 96px; }
+  .home-page .split-copy { padding-block: 76px; }
+}
+@media (max-width: 600px) {
+  .home-page .portfolio-heading { min-height: 252px; padding-block: 64px; }
+  .home-page .portfolio-section { padding-bottom: 64px; }
+  .home-page .oem-section .split-copy { padding-top: 60px; padding-bottom: 104px; }
+  .home-page .research-section .split-copy { padding-top: 60px; padding-bottom: 76px; }
+  .home-page .oem-options { margin-block: 32px; }
+  .home-page .manufacturing-inner { padding-block: 72px 88px; }
+  .home-page .contact-inner { padding-block: 48px; gap: 28px; }
+}
